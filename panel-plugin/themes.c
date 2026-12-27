@@ -96,6 +96,7 @@ load_theme (EyesPlugin  *eyes,
     theme_file = fopen (file_name, "r");
     if (theme_file == NULL) {
         g_critical ("Unable to open theme file.");
+        g_free (file_name);
         return;
     }
 
