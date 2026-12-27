@@ -95,7 +95,8 @@ load_theme (EyesPlugin  *eyes,
     file_name = g_strdup_printf ("%s%s",theme_dir,"/config");
     theme_file = fopen (file_name, "r");
     if (theme_file == NULL) {
-        g_error ("Unable to open theme file.");
+        g_critical ("Unable to open theme file.");
+        return;
     }
 
     parse_theme_file (eyes, theme_file);
